@@ -9,6 +9,9 @@
 
 > A production-grade machine learning project implementing leak-free pipelines, log-target regression, 5-fold cross-validation, hyperparameter tuning, ensembling, model explainability, and split conformal uncertainty estimation for property valuation across 8 Pakistani metropolitan cities.
 
+**Author:** Ghulam Mustafa ([@ghulam-mustafa-katbar](https://github.com/ghulam-mustafa-katbar))  
+**Repository:** [https://github.com/ghulam-mustafa-katbar/house-price-prediction](https://github.com/ghulam-mustafa-katbar/house-price-prediction)
+
 ---
 
 ## 📌 1. Problem Statement
@@ -146,8 +149,8 @@ Rather than outputting a vulnerable point estimate, this system leverages **Indu
 ### Option A: Using Standard Pip
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/house-price-prediction-pakistan.git
-cd house-price-prediction-pakistan
+git clone https://github.com/ghulam-mustafa-katbar/house-price-prediction.git
+cd house-price-prediction
 
 # Create and activate virtual environment
 python -m venv venv
