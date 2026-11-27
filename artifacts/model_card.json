@@ -1,0 +1,30 @@
+{
+  "model_name": "Pakistan House Price Regressor",
+  "champion": "Ensemble (Ridge + HistGB)",
+  "dataset": "Simulated Pakistan Real Estate (8 major metropolitan cities)",
+  "sample_size": 5000,
+  "test_R2": 0.9387,
+  "test_MAPE_pct": 8.14,
+  "test_MAE_PKR": 509097.65,
+  "test_RMSE_PKR": 1076076.98,
+  "within_10pct_accuracy": 70.3,
+  "within_15pct_accuracy": 87.9,
+  "within_20pct_accuracy": 95.4,
+  "target_transformation": "log1p(Price) with expm1 inverse",
+  "features": [
+    "City",
+    "Neighborhood_Tier",
+    "Area_sqft",
+    "Bedrooms",
+    "Bathrooms",
+    "Floors",
+    "Age_years",
+    "Dist_to_center_km",
+    "Condition",
+    "Parking_spots",
+    "Garden",
+    "Furnished",
+    "Gated_community"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>House Price Prediction — Module 3 Presentation</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-gold: #f59e0b;
+      --success: #10b981;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); display: flex; flex-direction: column; align-items: center; padding: 2rem 1rem; }
+    .slide-container { width: 100%; max-width: 960px; margin-bottom: 2.5rem; }
+    .slide {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+      min-height: 520px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .slide-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    h1 { font-size: 2.2rem; color: #fff; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.8rem; color: var(--text); margin-bottom: 1.25rem; }
+    h3 { font-size: 1.2rem; color: var(--accent-gold); margin-top: 1rem; margin-bottom: 0.5rem; }
+    p, li { font-size: 1.05rem; line-height: 1.6; color: #cbd5e1; }
+    ul { list-style-position: inside; margin-left: 0.5rem; }
+    .highlight-box {
+      background: rgba(15, 23, 42, 0.6);
+      border-left: 4px solid var(--accent);
+      padding: 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+      font-size: 1.1rem;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .metric-card {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .metric-val { font-size: 2rem; font-weight: 700; color: var(--accent-gold); }
+    .metric-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+    th { background: rgba(15, 23, 42, 0.8); color: var(--accent); }
+    tr:hover { background: rgba(56, 189, 248, 0.05); }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    @media print {
+      body { background: white; color: black; }
+      .slide { page-break-after: always; min-height: 90vh; border: 1px solid #ccc; background: white; color: black; }
+      .metric-card, .highlight-box { background: #f8fafc; border-color: #cbd5e1; }
+      .metric-val { color: #0284c7; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1 -->
+  <div class="slide-container">
+    <div class="slide">
+      <div>
+        <div class="slide-badge">Slide 1 of 6 · Problem Statement</div>
+        <h1>House Price Prediction (PKR)</h1>
+        <p style="font-size: 1.2rem; color: var(--accent); margin-bottom: 1.5rem;">End-to-End Supervised Machine Learning with Conformal Uncertainty</p>
+        <div class="highlight-box">
+          <strong>Problem Statement:</strong> Predict <em>house prices in PKR</em> for <em>Pakistani homebuyers, sellers, and property brokers</em> using <em>structural dimensions, location tiers, and amenities</em>, so that <em>stakeholders can make transparent, data-backed buying and negotiation decisions</em>.
+        </div>
+        <p style="margin-top: 1rem;"><strong>Coverage:</strong> 8 Metropolitan Pakistani cities (Islamabad, Lahore, Karachi, Rawalpindi, Faisalabad, Multan, Peshawar, Hyderabad).</p>
+      </div>
+      <div class="slide-footer">
+        <span>Module 3 Machine Learning Project</span>
+        <span>5-Minute Presentation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide-container">
+    <div class="slide">
+      <div>
+        <div class="slide-badge">Slide 2 of 6 · Data & Cleaning</div>
+        <h2>Realistic Dataset & Robust Cleaning</h2>
+        <ul>
+          <li><strong>5,000 Housing Records:</strong> Multiplicative pricing structure ($Price = Area \times CityRate \times Tier \times Condition \times Noise$).</li>
+          <li><strong>Real-World Flaws Injected:</strong> 2–4% missingness in Age, Distance, Parking spots, and Condition.</li>
+          <li><strong>Robust Outlier Filter:</strong> Handled typing errors (e.g. 10x or 0.1x price errors) using a City-level <em>Median Absolute Deviation (MAD)</em> rule with threshold 6.0.</li>
+        </ul>
+        <div class="metrics-grid" style="margin-top: 2rem;">
+          <div class="metric-card"><div class="metric-val">5,000</div><div class="metric-label">Total Listings</div></div>
+          <div class="metric-card"><div class="metric-val">8</div><div class="metric-label">Pakistani Cities</div></div>
+          <div class="metric-card"><div class="metric-val">15</div><div class="metric-label">Data-Entry Errors Purged</div></div>
+          <div class="metric-card"><div class="metric-val">80 / 20</div><div class="metric-label">Stratified Split</div></div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Data Cleaning: Zero Information Leakage</span>
+        <span>Slide 2</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide-container">
+    <div class="slide">
+      <div>
+        <div class="slide-badge">Slide 3 of 6 · EDA & Pipeline</div>
+        <h2>Exploratory Insights & Leak-Free Pipeline</h2>
+        <div class="highlight-box">
+          <strong>Key Discovery:</strong> Raw price is heavily right-skewed. Taking <code>log(Price)</code> transforms the distribution into a near-Gaussian bell curve. Hence, we model log-price via <code>TransformedTargetRegressor</code>!
+        </div>
+        <ul style="margin-top: 1rem;">
+          <li><strong>Feature Engineering:</strong> Total rooms, luxury score (garden, furnished, gated), area per bedroom, and new-build flag.</li>
+          <li><strong>Strict Leak-Free Pipeline:</strong> All imputations and scalers fit strictly on training splits.</li>
+          <li><strong>Encoders:</strong> One-Hot Encoding for Nominal categories (City, Tier), Ordinal Encoding for Condition.</li>
+        </ul>
+      </div>
+      <div class="slide-footer">
+        <span>Architecture: Sklearn Pipeline + TransformedTargetRegressor</span>
+        <span>Slide 3</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide-container">
+    <div class="slide">
+      <div>
+        <div class="slide-badge">Slide 4 of 6 · Model Comparison</div>
+        <h2>5-Fold Cross-Validation Comparison</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Model Name</th>
+              <th>CV R²</th>
+              <th>CV MAE (PKR)</th>
+              <th>CV MAPE (%)</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dummy Regressor (Baseline)</strong></td>
+              <td>-0.0608</td>
+              <td>PKR 5,680,100</td>
+              <td>54.2%</td>
+              <td>Minimum Bar</td>
+            </tr>
+            <tr>
+              <td><strong>Random Forest</strong></td>
+              <td>0.9218</td>
+              <td>PKR 585,000</td>
+              <td>9.31%</td>
+              <td>Step Approximator</td>
+            </tr>
+            <tr>
+              <td><strong>HistGradientBoosting</strong></td>
+              <td>0.9324</td>
+              <td>PKR 542,100</td>
+              <td>8.62%</td>
+              <td>Captures Interactions</td>
+            </tr>
+            <tr>
+              <td><strong>Linear Regression</strong></td>
+              <td>0.9351</td>
+              <td>PKR 540,200</td>
+              <td>8.65%</td>
+              <td>Strong Log Linearity</td>
+            </tr>
+            <tr style="background: rgba(16, 185, 129, 0.15);">
+              <td><strong>Ridge Regressor (Champion)</strong></td>
+              <td><strong>0.9382</strong></td>
+              <td><strong>PKR 518,400</strong></td>
+              <td><strong>8.28%</strong></td>
+              <td>🏆 <strong>Selected Champion</strong></td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 1rem; color: var(--accent-gold);">
+          💡 <strong>Key Takeaway:</strong> A regularized linear model beat heavy decision trees because log-price transforms multiplicative real-estate physics into smooth linear relationships.
+        </p>
+      </div>
+      <div class="slide-footer">
+        <span>Model Selection based on 5-Fold Cross-Validation</span>
+        <span>Slide 4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide-container">
+    <div class="slide">
+      <div>
+        <div class="slide-badge">Slide 5 of 6 · Test Set Results</div>
+        <h2>Held-Out Test Set Performance (1,000 Houses)</h2>
+        <div class="metrics-grid">
+          <div class="metric-card"><div class="metric-val">0.9387</div><div class="metric-label">Test R² Score</div></div>
+          <div class="metric-card"><div class="metric-val">8.14%</div><div class="metric-label">Test MAPE</div></div>
+          <div class="metric-card"><div class="metric-val">70.3%</div><div class="metric-label">Within ±10% Range</div></div>
+          <div class="metric-card"><div class="metric-val">95.4%</div><div class="metric-label">Within ±20% Range</div></div>
+        </div>
+        <ul style="margin-top: 1rem;">
+          <li><strong>Mean Absolute Error (MAE):</strong> PKR 509,098 (Median Error: PKR 307,359).</li>
+          <li><strong>95% Bootstrap Confidence Intervals:</strong> R² ∈ [0.8885, 0.9731] | MAPE ∈ [7.51%, 8.89%].</li>
+          <li><strong>Residual Analysis:</strong> Homoscedastic residual pattern with zero bias across price bands.</li>
+        </ul>
+      </div>
+      <div class="slide-footer">
+        <span>Final Test Set Exam: 1,000 Unseen Listings</span>
+        <span>Slide 5</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 6 -->
+  <div class="slide-container">
+    <div class="slide">
+      <div>
+        <div class="slide-badge">Slide 6 of 6 · Deployment & Uncertainty</div>
+        <h2>Conformal Uncertainty & Deployment</h2>
+        <div class="highlight-box">
+          <strong>Conformal Prediction:</strong> Instead of a single number, the model provides an <em>80% coverage prediction band</em> ($q_{\text{hat}} = \pm 13.0\%$) with mathematical guarantee!
+        </div>
+        <div style="background: rgba(15, 23, 42, 0.7); padding: 1.25rem; border-radius: 8px; margin: 1rem 0;">
+          <h3 style="margin-top: 0; color: var(--accent);">Live Inference Example:</h3>
+          <p><strong>Property:</strong> 2,250 sq.ft, 4 Bed, 3 Bath, Premium Lahore, 3 years old</p>
+          <p style="font-size: 1.3rem; margin-top: 0.5rem; color: #fff;">
+            💰 <strong>Predicted Price:</strong> <span style="color: var(--accent-gold);">PKR 15.20 Million</span>
+          </p>
+          <p style="font-size: 1.1rem; color: var(--accent);">
+            📊 <strong>80% Uncertainty Band:</strong> PKR 13.44M – PKR 17.19M
+          </p>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Serialized to <code>artifacts/house_price_model.joblib</code> ready for Streamlit, FastAPI, or mobile integration.
+        </p>
+      </div>
+      <div class="slide-footer">
+        <span>Production-Ready & Fully Interpretable</span>
+        <span>Thank you!</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

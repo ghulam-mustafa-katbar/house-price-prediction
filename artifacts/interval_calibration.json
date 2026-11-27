@@ -1,0 +1,6 @@
+{
+  "log_halfwidth": 0.1225,
+  "coverage_level": 0.80,
+  "method": "Inductive Conformal Prediction on Out-Of-Fold Residuals",
+  "empirical_test_coverage_pct": 80.1
+}
