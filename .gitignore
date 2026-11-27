@@ -49,5 +49,10 @@ Thumbs.db
 .coverage
 htmlcov/
 
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
 # Logs
 *.log
